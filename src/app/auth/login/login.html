@@ -1,0 +1,155 @@
+<div class="mainclass">
+    <div class="bg-animate">
+        <div class="circle" style="width: 400px; height: 400px; top: -100px; left: -100px;"></div>
+        <div class="circle" style="width: 300px; height: 300px; bottom: -50px; right: -50px; animation-delay: -5s;">
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="mascot-section">
+            <div class="glow-circle"></div>
+            <div class="mascot-container">
+                <svg class="robot" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="100" cy="100" r="80" fill="none" stroke="#00d2ff" stroke-width="2"
+                        stroke-dasharray="10 5" />
+                    <rect x="60" y="70" width="80" height="60" rx="15" fill="#1a1a2e" stroke="#00d2ff"
+                        stroke-width="4" />
+                    <circle cx="85" cy="95" r="8" fill="#00d2ff">
+                        <animate attributeName="opacity" values="1;0.2;1" dur="2s" repeatCount="indefinite" />
+                    </circle>
+                    <circle cx="115" cy="95" r="8" fill="#00d2ff">
+                        <animate attributeName="opacity" values="1;0.2;1" dur="2s" repeatCount="indefinite" />
+                    </circle>
+                    <path d="M80 115 Q100 125 120 115" stroke="#00d2ff" stroke-width="3" fill="none"
+                        stroke-linecap="round" />
+                    <path d="M100 50 L100 70" stroke="#6a11cb" stroke-width="4" />
+                    <circle cx="100" cy="45" r="5" fill="#6a11cb" />
+                </svg>
+            </div>
+            <h3>Planify</h3>
+            <p class="mascot-subtitle">Simplify your planning, organize your day, and achieve more with less stress.</p>
+        </div>
+
+        <div class="form-section">
+            <div class="form-toggle">
+                <button [ngClass]="isToggel ? 'active' : 'disable'" (click)="UpdateToggle(true)">Login</button>
+                <button [ngClass]="isToggel ? 'disable' : 'active'" (click)="UpdateToggle(false)">Register</button>
+            </div>
+
+            <div class="form-content">
+                @if(isToggel){
+                <div id="login-form" class="form-box active">
+                    <h2>Welcome Back!</h2>
+                    <p class="desc">Please enter your credentials to access your neural-link.</p>
+                    <form #loginData="ngForm" (ngSubmit)="UserLogin(loginData.value)">
+                        <div class="input-group">
+                            <label>Username</label>
+                            <input type="text" placeholder="Enter username" name="username" [(ngModel)]="user.name"
+                                minlength="3" maxlength="10" #uname="ngModel" required>
+
+                            <div *ngIf="uname.invalid && (uname.dirty || uname.touched)">
+                                <!-- required error -->
+                                <span [ngStyle]="{color:'red',fontSize:'13px'}" *ngIf="uname.errors?.['required']">
+                                    Username required!
+                                </span>
+
+                                <!-- minlength error -->
+                                <span [ngStyle]="{color:'red',fontSize:'13px'}" *ngIf="uname.errors?.['minlength']">
+                                    Minimum 3 characters required!
+                                </span>
+
+                                <!-- maxlength error -->
+                                <span [ngStyle]="{color:'red',fontSize:'13px'}" *ngIf="uname.errors?.['maxlength']">
+                                    Maximum 10 characters allowed!
+                                </span>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Password</label>
+                            <input type="password" placeholder="••••••••" name="password" [(ngModel)]="user.password"
+                                minlength="6" maxlength="10" #upassword="ngModel" required>
+
+                            <div *ngIf="upassword.invalid && (upassword.dirty || upassword.touched)">
+                                <!-- required error -->
+                                <span [ngStyle]="{color:'red',fontSize:'13px'}" *ngIf="upassword.errors?.['required']">
+                                    Password required!
+                                </span>
+
+                                <!-- minlength error -->
+                                <span [ngStyle]="{color:'red',fontSize:'13px'}" *ngIf="upassword.errors?.['minlength']">
+                                    Minimum 6 characters required!
+                                </span>
+
+                                <!-- maxlength error -->
+                                <span [ngStyle]="{color:'red',fontSize:'13px'}" *ngIf="upassword.errors?.['maxlength']">
+                                    Maximum 10 characters allowed!
+                                </span>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-submit" [disabled]="loginData.invalid">Initialize
+                            Session</button>
+                    </form>
+                </div>
+                }@else {
+                <div id="register-form" class="form-box">
+                    <h2>New Connection</h2>
+                    <p class="desc">Create your neural profile to start the journey.</p>
+                    <form #registerData="ngForm" (ngSubmit)="UserRegister(registerData.value)">
+                        <div class="input-group">
+                            <label>Full Name</label>
+                            <input type="text" placeholder="jeevraj singh" name="username" [(ngModel)]="user1.name"
+                                minlength="3" maxlength="10" #Runame="ngModel" required>
+                            <div *ngIf="Runame.invalid && (Runame.dirty || Runame.touched)">
+                                <span [ngStyle]="{color:'red',fontSize:'13px'}" *ngIf="Runame.errors?.['required']">
+                                    Username required!
+                                </span>
+
+                                <span [ngStyle]="{color:'red',fontSize:'13px'}" *ngIf="Runame.errors?.['minlength']">
+                                    Minimum 6 characters required!
+                                </span>
+
+                                <span [ngStyle]="{color:'red',fontSize:'13px'}" *ngIf="Runame.errors?.['maxlength']">
+                                    Maximum 10 characters allowed!
+                                </span>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Email Sync</label>
+                            <input type="email" placeholder="jeevraj@gmail.com" name="email" [(ngModel)]="user1.email"
+                                #Ruemail="ngModel" email required>
+                            <div *ngIf="Ruemail.invalid && (Ruemail.dirty || Ruemail.touched)">
+                                <span [ngStyle]="{color:'red',fontSize:'13px'}" *ngIf="Ruemail.errors?.['required']">
+                                    Email required!
+                                </span>
+                                <span style="color:red;font-size:13px" *ngIf="Ruemail.errors?.['email']">
+                                    Enter a valid email address!
+                                </span>
+                            </div>
+
+                        </div>
+                        <div class="input-group">
+                            <label>Secure Cipher</label>
+                            <input type="password" placeholder="••••••••" name="password" [(ngModel)]="user1.password"
+                                minlength="3" maxlength="10" #Rupass="ngModel" required>
+                            <div *ngIf="Rupass.invalid && (Rupass.dirty || Rupass.touched)">
+                                <span [ngStyle]="{color:'red',fontSize:'13px'}" *ngIf="Rupass.errors?.['required']">
+                                    Password required!
+                                </span>
+
+                                <span [ngStyle]="{color:'red',fontSize:'13px'}" *ngIf="Rupass.errors?.['minlength']">
+                                    Minimum 6 characters required!
+                                </span>
+
+                                <span [ngStyle]="{color:'red',fontSize:'13px'}" *ngIf="Rupass.errors?.['maxlength']">
+                                    Maximum 10 characters allowed!
+                                </span>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-submit">Create Profile</button>
+                    </form>
+                </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
