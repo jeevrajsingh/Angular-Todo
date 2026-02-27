@@ -8,4 +8,9 @@ import { Component } from '@angular/core';
 })
 export class Dashboard {
 
+  modelStatus: boolean = false;
+
+  ModelFun(value: boolean) {
+    this.modelStatus = value;
+  }
 }
