@@ -31,7 +31,7 @@ export class Login {
   UserRegister(value: RegisterUser) {
     this.ServiceData.SingUpFun(value).subscribe({
       next: (res) => {
-        console.log("res: ", res);
+        console.log("Register : ", res);
         this.UpdateToggle(true)
         this.cd.detectChanges();
         this.toster.success("User Register SuccessFul !! ", "Success");
@@ -50,6 +50,8 @@ export class Login {
   UserLogin(value: LoginUser) {
     this.ServiceData.LoginFun(value).subscribe({
       next: (res) => {
+        
+        console.log("Login : ", res);
         this.router.navigateByUrl('/dashbord')
         this.toster.success("User logged in successfully")
       }, error: (error) => {
