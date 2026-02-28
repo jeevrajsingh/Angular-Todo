@@ -12,7 +12,7 @@ export const appConfig: ApplicationConfig = {
     provideToastr({
       timeOut: 4000,
       positionClass: 'toast-bottom-right',
-      // preventDuplicates: true,
+      preventDuplicates: true,
     }),
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),

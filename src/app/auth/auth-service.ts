@@ -8,7 +8,8 @@ import { tap } from 'rxjs';
 })
 export class AuthService {
   constructor(private http: HttpClient) { }
-  private BaseUrl: string = "https://api.freeapi.app/api/v1/users"
+  private BaseUrl: string = "https://api.freeapi.app/api/v1/users";
+  private TodoBaseUrl: string = "https://api.freeapi.app/api/v1"
 
   // register 
   SingUpFun(data: RegisterUser) {
@@ -40,6 +41,7 @@ export class AuthService {
     return !!this.GetTokenFun()
   }
 
+  // RefreshToken
   RefreshToken() {
     const refresh = localStorage.getItem('refreshToken');
     return this.http.post(`${this.BaseUrl}/refresh-token`, { refresh }).pipe(
@@ -49,6 +51,26 @@ export class AuthService {
       })
     )
   }
+
+  // ***********************************All Todo APi Call***********************************************
+
+  // get All todo
+  GetAllTodo() {
+    return this.http.get(`${this.TodoBaseUrl}/todos`);
+  }
+
+  // Add Todo
+  AddTodo(value: any) {
+    return this.http.post(`${this.TodoBaseUrl}/todos`, value)
+  }
+
+
+  //delete todo
+  TodoDelete(id: string) {
+    console.log("id: ", id);
+    return this.http.delete(`${this.TodoBaseUrl}/todos/${id}`)
+  }
+
 
 
 }

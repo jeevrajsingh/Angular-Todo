@@ -18,106 +18,25 @@
         </thead>
 
         <tbody>
-            <tr>
-                <td class="no">01</td>
+            @for(todo of getAllTodo; track todo._id; let i = $index){
+                <tr>
+                <td class="no">{{i+1}}</td>
                 <td>
-                    <div class="todo-title">Contibute ReactJs</div>
-                    <div class="todo-desc">Some description about todo which is optional</div>
+                    <div class="todo-title">{{todo.title}}</div>
+                    <div class="todo-desc">{{todo.description}}</div>
                 </td>
                 <td><span class="status pending">Pending</span></td>
-                <td class="date">27 Feb 2026 • 06:45 AM</td>
+                <td class="date">{{todo.createdAt| date:'dd MMM yyyy, hh:mm a' }}</td>
                 <td class="actions">
                     <i class="fa-solid fa-pen-to-square"></i>
-                    <i class="fa-solid fa-trash"></i>
+                    <i (click)="DeleteFun(todo._id)" class="fa-solid fa-trash"></i>
                 </td>
             </tr>
-            <tr>
-                <td class="no">01</td>
-                <td>
-                    <div class="todo-title">Contibute ReactJs</div>
-                    <div class="todo-desc">Some description about todo which is optional</div>
-                </td>
-                <td><span class="status pending">Pending</span></td>
-                <td class="date">27 Feb 2026 • 06:45 AM</td>
-                <td class="actions">
-                    <i class="fa-solid fa-pen-to-square"></i>
-                    <i class="fa-solid fa-trash"></i>
-                </td>
-            </tr>
+        }
 
-            <tr>
-                <td class="no">01</td>
-                <td>
-                    <div class="todo-title">Contibute ReactJs</div>
-                    <div class="todo-desc">Some description about todo which is optional</div>
-                </td>
-                <td><span class="status pending">Pending</span></td>
-                <td class="date">27 Feb 2026 • 06:45 AM</td>
-                <td class="actions">
-                    <i class="fa-solid fa-pen-to-square"></i>
-                    <i class="fa-solid fa-trash"></i>
-                </td>
-            </tr>
-
-            <tr>
-                <td class="no">01</td>
-                <td>
-                    <div class="todo-title">Contibute ReactJs</div>
-                    <div class="todo-desc">Some description about todo which is optional</div>
-                </td>
-                <td><span class="status pending">Pending</span></td>
-                <td class="date">27 Feb 2026 • 06:45 AM</td>
-                <td class="actions">
-                    <i class="fa-solid fa-pen-to-square"></i>
-                    <i class="fa-solid fa-trash"></i>
-                </td>
-            </tr>
-
-            <tr>
-                <td class="no">01</td>
-                <td>
-                    <div class="todo-title">Contibute ReactJs</div>
-                    <div class="todo-desc">Some description about todo which is optional</div>
-                </td>
-                <td><span class="status pending">Pending</span></td>
-                <td class="date">27 Feb 2026 • 06:45 AM</td>
-                <td class="actions">
-                    <i class="fa-solid fa-pen-to-square"></i>
-                    <i class="fa-solid fa-trash"></i>
-                </td>
-            </tr>
-
-            <tr>
-                <td class="no">01</td>
-                <td>
-                    <div class="todo-title">Contibute ReactJs</div>
-                    <div class="todo-desc">Some description about todo which is optional</div>
-                </td>
-                <td><span class="status pending">Pending</span></td>
-                <td class="date">27 Feb 2026 • 06:45 AM</td>
-                <td class="actions">
-                    <i class="fa-solid fa-pen-to-square"></i>
-                    <i class="fa-solid fa-trash"></i>
-                </td>
-            </tr>
-
-            <tr>
-                <td class="no">01</td>
-                <td>
-                    <div class="todo-title">Contibute ReactJs</div>
-                    <div class="todo-desc">Some description about todo which is optional</div>
-                </td>
-                <td><span class="status pending">Pending</span></td>
-                <td class="date">27 Feb 2026 • 06:45 AM</td>
-                <td class="actions">
-                    <i class="fa-solid fa-pen-to-square"></i>
-                    <i class="fa-solid fa-trash"></i>
-                </td>
-            </tr>
         </tbody>
     </table>
 
-    <h1>{{modelStatus}}</h1>
 </div>
 
 <!-- MODAL -->
