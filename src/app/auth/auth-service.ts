@@ -59,16 +59,19 @@ export class AuthService {
     return this.http.get(`${this.TodoBaseUrl}/todos`);
   }
 
-  // Add Todo
-  AddTodo(value: any) {
-    return this.http.post(`${this.TodoBaseUrl}/todos`, value)
+  // Create Todo
+  CreateTodo(value: any) {
+    return this.http.post(`${this.TodoBaseUrl}/todos`, value);
   }
 
+  // Update Todo
+  UpdateTodo(value: any) {
+    return this.http.patch(`${this.TodoBaseUrl}/todos/${value._id}`, value)
+  }
 
   //delete todo
   TodoDelete(id: string) {
-    console.log("id: ", id);
-    return this.http.delete(`${this.TodoBaseUrl}/todos/${id}`)
+    return this.http.delete(`${this.TodoBaseUrl}/todos/${id}`);
   }
 
 

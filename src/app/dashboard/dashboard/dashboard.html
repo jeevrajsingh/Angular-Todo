@@ -13,27 +13,30 @@
                 <th>Task Details</th>
                 <th>Status</th>
                 <th>Created At</th>
+                <!-- <th>UPDATE AT</th> -->
                 <th>Actions</th>
             </tr>
         </thead>
 
         <tbody>
             @for(todo of getAllTodo; track todo._id; let i = $index){
-                <tr>
+            <tr>
                 <td class="no">{{i+1}}</td>
                 <td>
                     <div class="todo-title">{{todo.title}}</div>
                     <div class="todo-desc">{{todo.description}}</div>
                 </td>
-                <td><span class="status pending">Pending</span></td>
+                <td><span class="status" [ngClass]="{'pending': !todo.isComplete,'success':todo.isComplete}">
+                        {{todo.isComplete?'success':'pending'}}</span></td>
                 <td class="date">{{todo.createdAt| date:'dd MMM yyyy, hh:mm a' }}</td>
+                <!-- <td class="date">{{todo.updatedAt| date:'dd MMM yyyy, hh:mm a' }}</td> -->
+
                 <td class="actions">
-                    <i class="fa-solid fa-pen-to-square"></i>
+                    <i (click)="EditFun(todo)" class="fa-solid fa-pen-to-square"></i>
                     <i (click)="DeleteFun(todo._id)" class="fa-solid fa-trash"></i>
                 </td>
             </tr>
-        }
-
+            }
         </tbody>
     </table>
 
@@ -42,12 +45,13 @@
 <!-- MODAL -->
 @if(modelStatus){
 <div class="modal">
-    <div class="modal-content">
+    <form #getuserdata='ngForm' (ngSubmit)="AddFun(getuserdata.value)" class="modal-content">
         <span class="close-btn" (click)="ModelFun(false)">&times;</span>
         <h3>Create New Todo</h3>
-        <input type="text" placeholder="Enter title">
-        <textarea placeholder="Enter description (optional)" style="height: 100px;"></textarea>
-        <button class="save-btn">Save Todo</button>
-    </div>
+        <input type="text" name="title" placeholder="Enter title" [(ngModel)]="userAddData.title" required>
+        <textarea name="description" class="myText" placeholder="Enter description (optional)" style="height: 100px;"
+            [(ngModel)]="userAddData.description" required></textarea>
+        <button type="submit"  class="save-btn" [disabled]="getuserdata.invalid">Save Todo</button>
+    </form>
 </div>
 }

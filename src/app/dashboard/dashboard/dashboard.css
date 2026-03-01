@@ -126,6 +126,17 @@ tbody tr:hover {
     color: #991b1b;
 }
 
+.myText {
+  width: 300px;
+  height: 100px;
+  resize: none; 
+}
+
+.success {
+    background: #e2fee3;
+    color: #1b991d;
+}
+
 .date {
     font-size: 13px;
     color: #475569;

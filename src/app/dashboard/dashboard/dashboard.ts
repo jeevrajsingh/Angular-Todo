@@ -16,27 +16,29 @@ export class Dashboard implements OnInit {
 
   modelStatus: boolean = false;
   getAllTodo: any[] = [];
-
+  isStatus: boolean = false;
   userAddData: Todo = {
-    tital: '',
+    title: '',
     description: ''
   }
 
-  constructor(private service: AuthService, private toster: ToastrService, private cd: ChangeDetectorRef) { }
+
+  constructor(private service: AuthService,
+    private toster: ToastrService,
+    private cd: ChangeDetectorRef
+  ) { }
+
   ngOnInit(): void {
     this.AllTodo();
-    this.cd.detectChanges();
   }
 
   // get All todo
   AllTodo() {
     this.service.GetAllTodo().subscribe({
       next: (res: any) => {
-        console.log("All Data : ", res);
         this.getAllTodo = res.data;
-        if (res.data.length > 0) {
-          this.toster.success(res?.message);
-        } else {
+        this.cd.detectChanges();
+        if (res.data.length == 0) {
           this.toster.warning("Data Not Available Add now");
         }
       }, error: (error) => {
@@ -45,17 +47,53 @@ export class Dashboard implements OnInit {
     })
   }
 
-  // AddFun(value: userAddData) {
-  //   console.log("value: ", value);
+  //create todo
+  AddFun(value: Todo) {
+    if (!this.isStatus) {
+      this.service.CreateTodo(value).subscribe({
+        next: (res) => {
+          this.toster.success((res as any).message)
+          this.AllTodo();
+          this.modelStatus = false;
+          this.cd.detectChanges();
+        }, error: (error) => {
+          this.toster.error(error.error.message);
+        }
+      })
+    } else {
+      this.UpdateData();
+    }
+  }
 
-  // }
+  // edit popup open
+  EditFun(edit: any) {
+    this.modelStatus = true;
+    this.userAddData = { ...edit }
+    this.isStatus = true;
+    this.cd.detectChanges();
+  }
+
+  // update todo
+  UpdateData() {
+    this.service.UpdateTodo(this.userAddData).subscribe({
+      next: (res) => {
+        this.AllTodo();
+        this.modelStatus = false;
+        this.isStatus = false;
+        this.cd.detectChanges();
+        this.toster.success((res as any).message)
+      }, error: (error) => {
+        this.toster.error(error.error.message)
+
+      }
+    })
+  }
 
   // delete todo
   DeleteFun(Id: string) {
     this.service.TodoDelete(Id).subscribe({
       next: (res: any) => {
         this.AllTodo();
-        this.cd.detectChanges();
         this.toster.success("Todo deleted successfully")
       }, error: (error) => {
         this.toster.error(error.error.message)
@@ -63,12 +101,12 @@ export class Dashboard implements OnInit {
     })
   }
 
-
   // model opne and close 
   ModelFun(value: boolean) {
     this.modelStatus = value;
+    this.userAddData.title = '';
+    this.userAddData.description = '';
+    this.cd.detectChanges();
   }
-
-
 
 }

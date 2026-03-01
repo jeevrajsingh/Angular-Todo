@@ -10,6 +10,6 @@ export interface RegisterUser {
 }
 
 export interface Todo {
-    tital: string;
+    title: string;
     description: string
 }
