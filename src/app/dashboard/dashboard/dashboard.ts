@@ -4,6 +4,7 @@ import { ToastrService } from 'ngx-toastr';
 import { CommonModule } from '@angular/common';
 import { Todo } from '../../model/model';
 import { FormsModule } from "@angular/forms";
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-dashboard',
@@ -17,6 +18,9 @@ export class Dashboard implements OnInit {
   modelStatus: boolean = false;
   getAllTodo: any[] = [];
   isStatus: boolean = false;
+  _userName: string = ''
+  _email: string = ''
+
   userAddData: Todo = {
     title: '',
     description: ''
@@ -25,11 +29,20 @@ export class Dashboard implements OnInit {
 
   constructor(private service: AuthService,
     private toster: ToastrService,
-    private cd: ChangeDetectorRef
+    private cd: ChangeDetectorRef,
+    private router: Router
   ) { }
 
   ngOnInit(): void {
     this.AllTodo();
+    let userdata: any = localStorage.getItem('user')
+    if (userdata) {
+      userdata = JSON.parse(userdata)
+      console.log("userdata: ", userdata);
+      this._userName = userdata.user.username;
+      this._email = userdata.user.email;
+
+    }
   }
 
   // get All todo
@@ -107,6 +120,11 @@ export class Dashboard implements OnInit {
     this.userAddData.title = '';
     this.userAddData.description = '';
     this.cd.detectChanges();
+  }
+
+  logOut() {
+    this.service.LogoutFun();
+    this.router.navigateByUrl('/login');
   }
 
 }

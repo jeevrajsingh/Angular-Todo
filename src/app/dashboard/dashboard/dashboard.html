@@ -1,11 +1,47 @@
 <div class="container">
+
+    <!-- HEADER -->
     <div class="header">
-        <h2>Planify</h2>
-        <button class="add-btn" (click)="ModelFun(true)">
-            <i class="fa-solid fa-plus"></i> Create Todo
-        </button>
+
+        <div class="left">
+            <h2>Planify</h2>
+        </div>
+
+        <div class="right">
+
+            <!-- USER PROFILE SECTION -->
+            <div class="user-info">
+
+                <!-- PROFILE IMAGE -->
+                <div class="profile-img">
+                    <img src="https://static.vecteezy.com/system/resources/thumbnails/009/292/244/small/default-avatar-icon-of-social-media-user-vector.jpg"
+                        alt="User Image">
+                </div>
+
+                <!-- USER DETAILS -->
+                <div class="user-details">
+                    <span class="user-name">{{_userName}}</span>
+                    <span class="user-email">{{_email}}</span>
+                </div>
+
+                <!-- LOGOUT BUTTON -->
+                <button class="logout-btn" (click)="logOut()">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </button>
+
+            </div>
+
+            <!-- CREATE TODO BUTTON -->
+            <button class="add-btn" (click)="ModelFun(true)">
+                <i class="fa-solid fa-plus"></i> Create Todo
+            </button>
+
+        </div>
+
     </div>
 
+
+    <!-- TODO TABLE -->
     <table>
         <thead>
             <tr>
@@ -13,7 +49,6 @@
                 <th>Task Details</th>
                 <th>Status</th>
                 <th>Created At</th>
-                <!-- <th>UPDATE AT</th> -->
                 <th>Actions</th>
             </tr>
         </thead>
@@ -21,15 +56,22 @@
         <tbody>
             @for(todo of getAllTodo; track todo._id; let i = $index){
             <tr>
-                <td class="no">{{i+1}}</td>
+                <td class="no">{{ i + 1 }}</td>
+
                 <td>
-                    <div class="todo-title">{{todo.title}}</div>
-                    <div class="todo-desc">{{todo.description}}</div>
+                    <div class="todo-title">{{ todo.title }}</div>
+                    <div class="todo-desc">{{ todo.description }}</div>
                 </td>
-                <td><span class="status" [ngClass]="{'pending': !todo.isComplete,'success':todo.isComplete}">
-                        {{todo.isComplete?'success':'pending'}}</span></td>
-                <td class="date">{{todo.createdAt| date:'dd MMM yyyy, hh:mm a' }}</td>
-                <!-- <td class="date">{{todo.updatedAt| date:'dd MMM yyyy, hh:mm a' }}</td> -->
+
+                <td>
+                    <span class="status" [ngClass]="{'pending': !todo.isComplete,'success':todo.isComplete}">
+                        {{ todo.isComplete ? 'success' : 'pending' }}
+                    </span>
+                </td>
+
+                <td class="date">
+                    {{ todo.createdAt | date:'dd MMM yyyy, hh:mm a' }}
+                </td>
 
                 <td class="actions">
                     <i (click)="EditFun(todo)" class="fa-solid fa-pen-to-square"></i>
@@ -42,16 +84,27 @@
 
 </div>
 
+
+
 <!-- MODAL -->
 @if(modelStatus){
 <div class="modal">
-    <form #getuserdata='ngForm' (ngSubmit)="AddFun(getuserdata.value)" class="modal-content">
+    <form #getuserdata="ngForm" (ngSubmit)="AddFun(getuserdata.value)" class="modal-content">
+
         <span class="close-btn" (click)="ModelFun(false)">&times;</span>
+
         <h3>Create New Todo</h3>
+
         <input type="text" name="title" placeholder="Enter title" [(ngModel)]="userAddData.title" required>
-        <textarea name="description" class="myText" placeholder="Enter description (optional)" style="height: 100px;"
-            [(ngModel)]="userAddData.description" required></textarea>
-        <button type="submit"  class="save-btn" [disabled]="getuserdata.invalid">Save Todo</button>
+
+        <textarea name="description" class="myText" placeholder="Enter description" style="height: 100px;"
+            [(ngModel)]="userAddData.description" required>
+        </textarea>
+
+        <button type="submit" class="save-btn" [disabled]="getuserdata.invalid">
+            Save Todo
+        </button>
+
     </form>
 </div>
 }
