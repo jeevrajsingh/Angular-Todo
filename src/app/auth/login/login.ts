@@ -32,7 +32,6 @@ export class Login {
     this.ServiceData.SingUpFun(value).subscribe({
       next: (res) => {
         console.log("Register : ", res);
-        localStorage.setItem("user",JSON.stringify((res as any).data))
         this.UpdateToggle(true)
         this.cd.detectChanges();
         this.toster.success("User Register SuccessFul !! ", "Success");

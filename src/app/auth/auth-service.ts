@@ -22,6 +22,8 @@ export class AuthService {
       tap((res: any) => {
         localStorage.setItem('accessToken', res.data.accessToken);
         localStorage.setItem('refreshToken', res.data.refreshToken);
+        localStorage.setItem("user",JSON.stringify((res as any).data))
+
       })
     )
   }

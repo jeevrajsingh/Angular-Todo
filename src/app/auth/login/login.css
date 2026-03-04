@@ -54,7 +54,7 @@
 .mascot-section {
     flex: 1;
     background: rgba(0, 0, 0, 0.2);
-    background-image: url("https://i.pinimg.com/564x/83/1f/08/831f088aae9eb77ac8cf8228a44c0c4f.jpg");
+    /* background-image: url("https://i.pinimg.com/564x/83/1f/08/831f088aae9eb77ac8cf8228a44c0c4f.jpg"); */
 
     display: flex;
     flex-direction: column;
