@@ -124,7 +124,7 @@ export class Dashboard implements OnInit {
 
   logOut() {
     this.service.LogoutFun();
-    this.router.navigateByUrl('/login');
+    this.router.navigateByUrl('');
   }
 
 }
